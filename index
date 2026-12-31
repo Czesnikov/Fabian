@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUI Wrocław – Strona główna</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172d48;
+    background: #fff;
+}
+
+/* HEADER */
+header {
+    height: 100px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e8edf2;
+    background: white;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: #07549a;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #63778b;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #183c5c;
+    font-size: 13px;
+    font-weight: bold;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: #0085cf;
+}
+
+.contact {
+    background: #07549a;
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    min-height: 490px;
+    background: linear-gradient(120deg, #073e75, #0879b8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -120px;
+    top: -150px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    left: -100px;
+    bottom: -180px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.15;
+    font-weight: 800;
+    transition: opacity .5s;
+}
+
+.hero p {
+    color: #d3eaff;
+    font-size: 17px;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+/* MESSAGE ANIMATION */
+#mainMessage {
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SECTION */
+.section {
+    padding: 75px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #124e7c;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #78899a;
+    margin-bottom: 45px;
+}
+
+/* SNAKE */
+.game-container {
+    max-width: 650px;
+    margin: auto;
+    background: #f5f8fb;
+    border: 1px solid #e2e9ef;
+    padding: 30px;
+    text-align: center;
+}
+
+.game-heading {
+    font-size: 22px;
+    color: #124e7c;
+    margin-bottom: 12px;
+}
+
+.game-description {
+    font-size: 13px;
+    color: #78899a;
+    margin-bottom: 20px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #174e7a;
+}
+
+canvas {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1 / 1;
+    background: #102b40;
+    border: 5px solid #d5e0e9;
+    display: block;
+    margin: auto;
+}
+
+#gameStatus {
+    margin: 18px 0;
+    color: #174e7a;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.game-button {
+    border: none;
+    background: #07549a;
+    color: white;
+    padding: 14px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.game-button:hover {
+    background: #0085cf;
+}
+
+/* MOBILE CONTROLS */
+.mobile-controls {
+    display: none;
+    margin: 20px auto 0;
+    max-width: 190px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.mobile-controls button {
+    background: #07549a;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 5px;
+}
+
+.mobile-controls button:active {
+    background: #0085cf;
+}
+
+/* FOOTER */
+footer {
+    background: #103653;
+    color: white;
+    padding: 50px 10%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #c4d5e2;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.copyright {
+    border-top: 1px solid #34546c;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #a7bdcd;
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    header {
+        height: auto;
+        padding: 22px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .contact {
+        display: none;
+    }
+
+    .hero {
+        min-height: 390px;
+    }
+
+    .section {
+        padding: 55px 15px;
+    }
+
+    .game-container {
+        padding: 15px;
+    }
+
+    .mobile-controls {
+        display: grid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        CUI
+        <span>CENTRUM USŁUG INFORMATYCZNYCH</span>
+    </div>
+
+    <nav>
+        <a href="#">O NAS</a>
+        <a href="#">NASZE USŁUGI</a>
+        <a href="#">PROJEKTY</a>
+        <a href="#">OŚWIATA</a>
+        <a href="#">KONTAKT</a>
+    </nav>
+
+    <a class="contact" href="#">SKONTAKTUJ SIĘ</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 id="mainMessage">
+            Fabian, dej mnie robić wirtualki
+        </h1>
+        <p id="heroSubtitle">CENTRUM USŁUG INFORMATYCZNYCH WE WROCŁAWIU</p>
+    </div>
+</section>
+
+<!-- SNAKE GAME -->
+<section class="section">
+
+    <h2 class="section-title">NASZE MOŻLIWOŚCI</h2>
+
+    <p class="section-subtitle">
+        Nowoczesne rozwiązania informatyczne dla każdego.
+    </p>
+
+    <div class="game-container">
+
+        <h3 class="game-heading">SYSTEM ROZRYWKI IT</h3>
+
+        <p class="game-description">
+            Żeby się człowiek musiał prosić o notatnika...
+            to chociaż sobie pograj.
+        </p>
+
+        <div class="scoreboard">
+            <span>WYNIK: <span id="score">0</span></span>
+            <span>REKORD: <span id="best">0</span></span>
+        </div>
+
+        <canvas id="game" width="500" height="500"></canvas>
+
+        <div id="gameStatus">
+            Naciśnij START, żeby rozpocząć grę.
+        </div>
+
+        <button class="game-button" onclick="startGame()">
+            START / RESTART
+        </button>
+
+        <div class="mobile-controls">
+            <div></div>
+            <button onclick="changeDirection('UP')">▲</button>
+            <div></div>
+
+            <button onclick="changeDirection('LEFT')">◀</button>
+            <button onclick="changeDirection('DOWN')">▼</button>
+            <button onclick="changeDirection('RIGHT')">▶</button>
+        </div>
+
+        <p style="margin-top:20px;font-size:12px;color:#8295a5;">
+            Sterowanie: WASD lub strzałki na klawiaturze.
+        </p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+
+        <div>
+            <h3>CUI WROCŁAW</h3>
+            <p>Budujemy i wdrażamy nowe rozwiązania IT.</p>
+        </div>
+
+        <div>
+            <h3>KONTAKT</h3>
+            <p>
+                ul. Namysłowska 8<br>
+                50-304 Wrocław<br>
+                tel. +48 71 777 90 32
+            </p>
+        </div>
+
+        <div>
+            <h3>INFORMACJE</h3>
+            <p>
+                O nas<br>
+                Nasze usługi<br>
+                Projekty<br>
+                Kontakt
+            </p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        Copyright © CUI Wrocław | Wszystkie prawa zastrzeżone
+    </div>
+</footer>
+
+<script>
+
+// MESSAGE CHANGE
+setTimeout(() => {
+    const message = document.getElementById("mainMessage");
+
+    message.style.opacity = "0";
+
+    setTimeout(() => {
+        message.innerText =
+            "Żeby się człowiek musiał prosić o notatnika...";
+
+        message.style.opacity = "1";
+    }, 500);
+
+}, 3500);
+
+
+// SNAKE GAME
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const tile = 25;
+const tiles = 20;
+
+let snake;
+let food;
+let direction;
+let nextDirection;
+let score = 0;
+let best = Number(localStorage.getItem("snakeBest")) || 0;
+let running = false;
+let gameLoop;
+
+document.getElementById("best").innerText = best;
+
+function resetGame() {
+    snake = [
+        {x: 10, y: 10},
+        {x: 9, y: 10},
+        {x: 8, y: 10}
+    ];
+
+    direction = "RIGHT";
+    nextDirection = "RIGHT";
+    score = 0;
+
+    document.getElementById("score").innerText = score;
+
+    spawnFood();
+    draw();
+}
+
+function spawnFood() {
+    do {
+        food = {
+            x: Math.floor(Math.random() * tiles),
+            y: Math.floor(Math.random() * tiles)
+        };
+    } while (
+        snake.some(part =>
+            part.x === food.x && part.y === food.y
+        )
+    );
+}
+
+function startGame() {
+    clearInterval(gameLoop);
+
+    resetGame();
+
+    running = true;
+
+    document.getElementById("gameStatus").innerText =
+        "Powodzenia! Nie zjedz własnego ogona.";
+
+    gameLoop = setInterval(update, 110);
+}
+
+function changeDirection(newDirection) {
+    if (!running) return;
+
+    const opposites = {
+        UP: "DOWN",
+        DOWN: "UP",
+        LEFT: "RIGHT",
+        RIGHT: "LEFT"
+    };
+
+    if (newDirection !== opposites[direction]) {
+        nextDirection = newDirection;
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+
+    const keys = {
+        "ArrowUp": "UP",
+        "w": "UP",
+        "W": "UP",
+
+        "ArrowDown": "DOWN",
+        "s": "DOWN",
+        "S": "DOWN",
+
+        "ArrowLeft": "LEFT",
+        "a": "LEFT",
+        "A": "LEFT",
+
+        "ArrowRight": "RIGHT",
+        "d": "RIGHT",
+        "D": "RIGHT"
+    };
+
+    if (keys[e.key]) {
+        e.preventDefault();
+        changeDirection(keys[e.key]);
+    }
+
+    if (e.key === "Enter" && !running) {
+        startGame();
+    }
+});
+
+function update() {
+
+    direction = nextDirection;
+
+    let head = {...snake[0]};
+
+    if (direction === "UP") head.y--;
+    if (direction === "DOWN") head.y++;
+    if (direction === "LEFT") head.x--;
+    if (direction === "RIGHT") head.x++;
+
+    // Wall collision
+    if (
+        head.x < 0 ||
+        head.y < 0 ||
+        head.x >= tiles ||
+        head.y >= tiles
+    ) {
+        endGame();
+        return;
+    }
+
+    const eating =
+        head.x === food.x && head.y === food.y;
+
+    // Self collision
+    const bodyToCheck = eating ? snake : snake.slice(0, -1);
+
+    if (bodyToCheck.some(part =>
+        part.x === head.x && part.y === head.y
+    )) {
+        endGame();
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (eating) {
+        score += 10;
+
+        document.getElementById("score").innerText = score;
+
+        if (score > best) {
+            best = score;
+            localStorage.setItem("snakeBest", best);
+            document.getElementById("best").innerText = best;
+        }
+
+        spawnFood();
+    } else {
+        snake.pop();
+    }
+
+    draw();
+}
+
+function draw() {
+
+    ctx.fillStyle = "#102b40";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Grid
+    ctx.strokeStyle = "rgba(255,255,255,0.045)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= tiles; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * tile, 0);
+        ctx.lineTo(i * tile, canvas.height);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i * tile);
+        ctx.lineTo(canvas.width, i * tile);
+        ctx.stroke();
+    }
+
+    // Food
+    ctx.fillStyle = "#ffb52e";
+    ctx.beginPath();
+    ctx.arc(
+        food.x * tile + tile / 2,
+        food.y * tile + tile / 2,
+        9,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    // Snake
+    snake.forEach((part, index) => {
+
+        ctx.fillStyle =
+            index === 0 ? "#52e0a1" : "#20a879";
+
+        ctx.fillRect(
+            part.x * tile + 2,
+            part.y * tile + 2,
+            tile - 4,
+            tile - 4
+        );
+
+        if (index === 0) {
+            ctx.fillStyle = "#102b40";
+
+            ctx.beginPath();
+            ctx.arc(
+                part.x * tile + 17,
+                part.y * tile + 9,
+                2,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+        }
+    });
+}
+
+function endGame() {
+
+    running = false;
+    clearInterval(gameLoop);
+
+    document.getElementById("gameStatus").innerText =
+        "KONIEC GRY! Twój wynik: " + score +
+        ". Fabian, może jednak daj tego notatnika?";
+
+    draw();
+}
+
+// Initial screen
+resetGame();
+
+</script>
+
+</body>
+</html>
